@@ -76,7 +76,7 @@
 
   function renderFolder() {
     if (panel.hidden) return;
-    folderList.replaceChildren(...files.slice(0, 40).map((h) => card(h.name, dir.name + '/' + h.name, () => h.getFile())));
+    folderList.replaceChildren(...files.map((h) => card(h.name, dir.name + '/' + h.name, () => h.getFile())));
   }
 
   async function renderLibrary() {
