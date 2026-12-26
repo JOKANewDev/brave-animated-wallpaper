@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova guia</title>
+  <link rel="icon" href="assets/icons/icon-32.png">
+  <script src="js/focus.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="stage" aria-hidden="true"></main>
+  <div id="shade" hidden aria-hidden="true"></div>
+
+  <div id="layout">
+    <div class="cell" data-pos="top-left"></div>
+    <div class="cell" data-pos="top-center"></div>
+    <div class="cell" data-pos="top-right"></div>
+    <div class="cell" data-pos="middle-left"></div>
+    <div class="cell" data-pos="center">
+      <time id="clock" hidden><span id="clockTime"></span><span id="clockDate" hidden></span></time>
+      <form id="search" role="search" hidden>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" maxlength="500" role="combobox" aria-expanded="false" aria-controls="sug">
+        <ul id="sug" role="listbox" hidden></ul>
+      </form>
+      <nav id="favs" aria-label="Favoritos" hidden></nav>
+    </div>
+    <div class="cell" data-pos="middle-right"></div>
+    <div class="cell" data-pos="bottom-left"></div>
+    <div class="cell" data-pos="bottom-center"></div>
+    <div class="cell" data-pos="bottom-right"></div>
+  </div>
+
+  <button id="gear" type="button" aria-label="Configurar" aria-expanded="false" aria-controls="panel">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
+    </svg>
+  </button>
+
+  <section id="panel" role="dialog" aria-label="Configurações" hidden>
+    <header><strong id="title" aria-live="polite">Wallpaper</strong><button type="button" id="close" class="icon" aria-label="Fechar">×</button></header>
+    <div class="tabs" role="group" aria-label="Seções">
+      <button type="button" data-tab="wallpaper" aria-pressed="true" title="Wallpaper" aria-label="Wallpaper">🖼</button>
+      <button type="button" data-tab="clock" aria-pressed="false" title="Relógio" aria-label="Relógio">◷</button>
+      <button type="button" data-tab="favorites" aria-pressed="false" title="Favoritos" aria-label="Favoritos">☆</button>
+      <button type="button" data-tab="search" aria-pressed="false" title="Busca" aria-label="Busca">⌕</button>
+      <button type="button" data-tab="performance" aria-pressed="false" title="Desempenho" aria-label="Desempenho">ϟ</button>
+      <button type="button" data-tab="look" aria-pressed="false" title="Personalização" aria-label="Personalização">✦</button>
+    </div>
+
+    <div id="viewWallpaper" class="view">
+      <div id="preview"></div>
+      <p id="info"></p>
+      <p id="msg" role="status" aria-live="polite"></p>
+      <div class="row">
+        <button id="pickMp4" class="btn" type="button">Escolher MP4</button>
+        <button id="pickGif" class="btn" type="button">Escolher GIF</button>
+      </div>
+      <div class="row">
+        <button id="remove" class="btn" type="button">Remover</button>
+        <button id="restore" class="btn" type="button">Restaurar padrão</button>
+      </div>
+      <h3>Minha biblioteca</h3>
+      <div id="gallery" class="grid"></div>
+      <h3>Pasta local</h3>
+      <div class="row">
+        <button id="pickFolder" class="btn" type="button">Escolher pasta</button>
+        <button id="dropFolder" class="btn" type="button" hidden>Desconectar</button>
+      </div>
+      <div class="opts"><label><input type="checkbox" id="optAuto"> Usar arquivos novos automaticamente</label></div>
+      <p id="folderInfo" class="hint" role="status"></p>
+      <div id="folderList" class="grid"></div>
+      <h3>Aparência</h3>
+      <div class="field">
+        <span>Escurecer</span>
+        <div class="seg" data-key="shade" role="radiogroup" aria-label="Escurecer o wallpaper">
+          <button type="button" role="radio" data-val="off">Sem</button>
+          <button type="button" role="radio" data-val="low">Leve</button>
+          <button type="button" role="radio" data-val="mid">Médio</button>
+          <button type="button" role="radio" data-val="high">Forte</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="viewClock" class="view" hidden>
+      <div class="opts"><label><input type="checkbox" id="optPauseClock"> Pausar wallpaper na sessão</label></div>
+      <label class="field"><span>Pausar após (10–120 s)</span><input type="range" id="pauseAfter" min="10" max="120" step="5"></label>
+      <div class="opts">
+        <label><input type="checkbox" id="optClock"> Mostrar relógio</label>
+        <label class="sub"><input type="checkbox" id="optH24"> Formato 24 horas</label>
+        <label class="sub"><input type="checkbox" id="optSec"> Mostrar segundos</label>
+        <label class="sub"><input type="checkbox" id="optDate"> Mostrar data</label>
+      </div>
+      <div class="field sub">
+        <span>Fonte</span>
+        <select id="clockFont" aria-label="Fonte do relógio"></select>
+      </div>
+      <div class="field sub">
+        <span>Tamanho</span>
+        <div class="seg" data-key="clockSize" role="radiogroup" aria-label="Tamanho do relógio">
+          <button type="button" role="radio" data-val="s">P</button>
+          <button type="button" role="radio" data-val="m">M</button>
+          <button type="button" role="radio" data-val="l">G</button>
+          <button type="button" role="radio" data-val="xl">XG</button>
+        </div>
+      </div>
+      <div class="field sub">
+        <span>Cor</span>
+        <div class="seg swatches" data-key="clockColor" role="radiogroup" aria-label="Cor do relógio">
+          <button type="button" role="radio" data-val="white" aria-label="Branco"></button>
+          <button type="button" role="radio" data-val="black" aria-label="Preto"></button>
+          <button type="button" role="radio" data-val="blue" aria-label="Azul"></button>
+          <button type="button" role="radio" data-val="amber" aria-label="Âmbar"></button>
+        </div>
+      </div>
+      <div class="field sub">
+        <span>Posição</span>
+        <div class="picker" data-key="clockPos" role="radiogroup" aria-label="Posição do relógio"></div>
+      </div>
+    </div>
+
+    <div id="viewFavorites" class="view" hidden>
+      <div class="opts">
+        <label><input type="checkbox" id="optFavs"> Barra de favoritos</label>
+        <label class="sub"><input type="checkbox" id="optNames"> Mostrar nomes</label>
+      </div>
+      <div class="field sub">
+        <span>Tamanho</span>
+        <div class="seg" data-key="favSize" role="radiogroup" aria-label="Tamanho dos ícones">
+          <button type="button" role="radio" data-val="s">P</button>
+          <button type="button" role="radio" data-val="m">M</button>
+          <button type="button" role="radio" data-val="l">G</button>
+        </div>
+      </div>
+      <div class="field sub">
+        <span>Fundo</span>
+        <div class="seg" data-key="favTile" role="radiogroup" aria-label="Fundo dos ícones">
+          <button type="button" role="radio" data-val="off">Sem</button>
+          <button type="button" role="radio" data-val="low">Leve</button>
+          <button type="button" role="radio" data-val="mid">Médio</button>
+          <button type="button" role="radio" data-val="high">Forte</button>
+        </div>
+      </div>
+      <div class="field sub">
+        <span>Posição</span>
+        <div class="picker" data-key="favoritesPos" role="radiogroup" aria-label="Posição da barra de favoritos"></div>
+      </div>
+      <ul id="linkList"></ul>
+      <form id="linkForm" class="add" autocomplete="off">
+        <input type="text" id="linkName" placeholder="Nome" maxlength="30" aria-label="Nome do favorito">
+        <input type="text" id="linkUrl" placeholder="youtube.com" aria-label="Endereço do favorito">
+        <button type="submit" class="btn">Adicionar</button>
+      </form>
+    </div>
+
+    <div id="viewSearch" class="view" hidden>
+      <div class="opts">
+        <label><input type="checkbox" id="optSearch"> Barra de pesquisa</label>
+        <label class="sub"><input type="checkbox" id="optSuggest"> Sugestões do Google</label>
+        <label class="sub"><input type="checkbox" id="optFocus"> Focar a pesquisa ao abrir (mostra o endereço da extensão)</label>
+        <p class="hint">Com as sugestões ligadas, o que você digita é enviado ao Google.</p>
+      </div>
+      <div class="field sub">
+        <span>Buscador</span>
+        <select id="engine" aria-label="Buscador"></select>
+      </div>
+      <div class="field sub" id="customRow" hidden>
+        <input type="text" id="customEngine" placeholder="https://site.com/?q=%s" aria-label="Endereço de busca personalizado" spellcheck="false">
+      </div>
+      <div class="field sub">
+        <span>Texto do campo</span>
+        <input type="text" id="placeholder" maxlength="40" aria-label="Texto do campo de pesquisa">
+      </div>
+      <div class="field sub">
+        <span>Fundo</span>
+        <div class="seg" data-key="searchTile" role="radiogroup" aria-label="Fundo da barra de pesquisa">
+          <button type="button" role="radio" data-val="off">Sem</button>
+          <button type="button" role="radio" data-val="low">Leve</button>
+          <button type="button" role="radio" data-val="mid">Médio</button>
+          <button type="button" role="radio" data-val="high">Forte</button>
+        </div>
+      </div>
+      <div class="field sub">
+        <span>Posição</span>
+        <div class="picker" data-key="searchPos" role="radiogroup" aria-label="Posição da barra de pesquisa"></div>
+      </div>
+    </div>
+
+    <div id="viewLook" class="view" hidden>
+      <h3>Fonte</h3><label class="field"><span>Google Fonts</span><select id="gfont"><option value="">Nenhuma</option><option value="Inter">Inter</option><option value="JetBrains Mono">JetBrains Mono</option><option value="Geist">Geist</option><option value="Poppins">Poppins</option><option value="Fira Code">Fira Code</option><option value="Space Grotesk">Space Grotesk</option><option value="Plus Jakarta Sans">Plus Jakarta Sans</option></select></label><input type="text" id="fontUrl" placeholder="Link CSS, &lt;link&gt; ou .woff2/.ttf"><input type="text" id="fontName" placeholder="Nome da font-family"><p id="fontState" class="hint" role="status"></p><label class="field"><span>Tamanho</span><select id="fontSize"><option value="13">Pequeno</option><option value="14">Médio</option><option value="16">Grande</option></select></label><label class="field"><span>Peso</span><select id="fontWeight"><option value="300">Leve</option><option value="400">Normal</option><option value="600">Semibold</option></select></label><h3>Fundo</h3><label class="field"><span>Desfoque</span><input type="range" id="blur" min="0" max="20" step="1"></label><label class="field"><span>Brilho</span><input type="range" id="bright" min="40" max="130" step="5"></label><div class="opts"><label><input type="checkbox" id="vignette"> Vinheta nas bordas</label></div><h3>Tema</h3><label class="field"><span>Cor de destaque</span><input type="color" id="accent"></label><label class="field"><span>Cantos</span><input type="range" id="radius" min="0" max="24" step="1"></label><label class="field"><span>Vidro do painel</span><input type="range" id="panelBlur" min="0" max="30" step="1"></label><label class="field"><span>Tema</span><select id="theme"><option value="slate">Slate</option><option value="oled">Dark OLED</option><option value="light">Light Frosted</option></select></label><label class="field"><span>Densidade</span><select id="density"><option value="comfort">Confortável</option><option value="compact">Compacta</option></select></label><label class="field"><span>Estilo dos cards</span><select id="cardStyle"><option value="glass">Vidro</option><option value="solid">Sólido</option><option value="outline">Borda</option><option value="clear">Transparente</option></select></label><h3>Ícone da aba</h3><div id="icons"></div><h3>Interface padrão</h3>
+      <div class="field">
+        <span>Fonte da interface</span>
+        <select id="uiFont" aria-label="Fonte da interface">
+          <option value="system">Padrão</option><option value="clean">Limpa</option>
+          <option value="round">Arredondada</option><option value="serif">Serifada</option>
+          <option value="mono">Monoespaçada</option>
+        </select>
+      </div>
+      <p class="hint">A fonte das horas é escolhida na seção Relógio.</p>
+    </div>
+
+    <div id="viewPerformance" class="view" hidden>
+      <div class="opts"><label><input type="checkbox" id="optEco"> Modo Eco</label></div>
+      <p class="hint">Sem desfoque nem animações no painel, relógio sem segundos, pasta lida a cada 30 s.</p>
+      <button type="button" class="btn" id="clearTemp">Limpar cache temporário</button>
+      <p class="hint" id="usage"></p>
+      <div class="opts"><label><input type="checkbox" id="optPause"> Pausar wallpaper (tempo na guia Relógio)</label></div>
+      <p class="hint">Clique ou aperte uma tecla para retomar.</p>
+      <div class="field">
+        <span>Quadros por segundo</span>
+        <div class="seg" data-key="fps" role="radiogroup" aria-label="Quadros por segundo">
+          <button type="button" role="radio" data-val="native">Original</button>
+          <button type="button" role="radio" data-val="60">60</button>
+          <button type="button" role="radio" data-val="120">120</button>
+        </div>
+      </div>
+      <p class="hint">Original usa o FPS do arquivo e gasta menos. 60 e 120 suavizam vídeos misturando quadros: usam mais GPU e podem deixar um leve rastro. O limite real é a taxa do seu monitor. Não afeta GIFs.</p>
+    </div>
+
+    <p id="note" role="status" aria-live="polite"></p>
+
+    <input id="fileMp4" type="file" accept="video/mp4,.mp4" multiple hidden>
+    <input id="fileGif" type="file" accept="image/gif,.gif" multiple hidden>
+  </section>
+
+  <script src="js/common.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/smooth.js"></script>
+  <script src="js/pause.js"></script>
+  <script src="js/look.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

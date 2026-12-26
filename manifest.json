@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Brave Animated Wallpaper",
+  "version": "4.0.0",
+  "description": "Substitui a nova aba por um wallpaper animado em tela cheia (MP4 ou GIF).",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "favicon"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' https:; font-src https:; img-src 'self' blob: data:; media-src 'self' blob:; connect-src https://suggestqueries.google.com; base-uri 'none'; form-action 'none'"
+  },
+  "host_permissions": [
+    "https://suggestqueries.google.com/*"
+  ]
+}
