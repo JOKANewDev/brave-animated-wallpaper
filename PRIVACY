@@ -1,0 +1,24 @@
+# Política de Privacidade — Brave Animated Wallpaper
+
+**Última atualização:** dezembro de 2026
+
+A extensão **Brave Animated Wallpaper** foi desenvolvida com foco em privacidade e funcionamento local.
+
+## 1. Coleta de dados
+Esta extensão **não coleta, não armazena em servidores externos e não compartilha** informações pessoais, histórico de navegação, credenciais, localização, atividade do usuário ou qualquer outro dado sensível.
+
+## 2. Armazenamento local
+As preferências de configuração e os arquivos de mídia (vídeos MP4 ou animações GIF) selecionados por você são armazenados **exclusivamente de forma local** no seu próprio navegador, utilizando as APIs locais de armazenamento do Chrome/Brave (`storage` / `unlimitedStorage`).
+
+## 3. Permissões utilizadas
+As permissões solicitadas pela extensão têm como único objetivo permitir a substituição da página de Nova Aba pelo wallpaper animado escolhido por você, além de salvar localmente suas preferências e exibir os elementos visuais da interface.
+
+## 4. Terceiros e anúncios
+Não utilizamos rastreadores, ferramentas de análise (analytics), anúncios ou qualquer serviço de terceiros que processe seus dados.
+
+## 5. Alterações nesta política
+Caso futuras atualizações da extensão alterem a forma como os dados são tratados, esta página será atualizada antes da publicação da nova versão.
+
+## 6. Contato
+Em caso de dúvidas sobre esta Política de Privacidade, entre em contato pelo canal de suporte indicado na página da extensão:
+- [INSIRA_SEU_EMAIL_OU_LINK_DO_GITHUB]
