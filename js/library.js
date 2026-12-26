@@ -120,7 +120,7 @@
         }
       }
       await chrome.storage.local.set({ folderSeen: files.map((h) => h.name) });
-      say(dir.name + ': ' + files.length + ' arquivo(s)' + (files.length > 40 ? ' (mostrando 40)' : ''));
+      say(dir.name + ': ' + files.length + ' arquivo(s)');
       renderFolder();
     } catch (e) {
       say('Não foi possível ler a pasta.');
