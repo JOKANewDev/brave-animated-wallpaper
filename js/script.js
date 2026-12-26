@@ -11,6 +11,7 @@
   let token = 0;       // descarta renderizações antigas
   let node = null;     // <video> ou <img> atual
   let objectUrl = null; // URL temporária, só em memória
+  let stale = false;    // wallpaper mudou com a aba oculta
 
   const api = { status: { ok: true, reason: null } };
   window.Wallpaper = api;
@@ -128,6 +129,11 @@
 
   // Economiza recursos: pausa o vídeo quando a aba não está visível.
   document.addEventListener('visibilitychange', () => {
+    if (stale && !document.hidden) {
+      stale = false;
+      render();
+      return;
+    }
     if (!node || node.tagName !== 'VIDEO') return;
     if (document.hidden) {
       node.pause();
@@ -139,7 +145,9 @@
 
   // Mantém várias abas sincronizadas quando o wallpaper muda.
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && changes[Store.META_KEY]) render();
+    if (area !== 'local' || !changes[Store.META_KEY]) return;
+    if (document.hidden) stale = true; // abas ocultas não carregam o vídeo
+    else render();
   });
 
   api.render = render;

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const stage = document.getElementById('stage');
-  let fps = 'native', video = null, canvas = null, raf = 0;
+  let fps = 'native', video = null, canvas = null, raf = 0, run = 0;
 
   function stop() {
     run++;
@@ -26,7 +26,7 @@
     const ctx = canvas.getContext('2d', { alpha: false });
 
     const onFrame = (now, meta) => {
-      if (video !== v) return;
+      if (id !== run) return;
       [prev, cur] = [cur, prev];
       cur.getContext('2d').drawImage(v, 0, 0, cur.width, cur.height);
       const d = (meta.mediaTime - lastMedia) * 1000;

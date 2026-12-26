@@ -25,8 +25,10 @@
   async function makeThumb(blob, isGif) {
     const url = URL.createObjectURL(blob);
     const el = document.createElement(isGif ? 'img' : 'video');
+    let timeout = 0;
     try {
       await new Promise((ok, fail) => {
+        timeout = setTimeout(fail, 8000); // arquivo com defeito não trava a fila
         el.addEventListener(isGif ? 'load' : 'seeked', ok, { once: true });
         el.addEventListener('error', fail, { once: true });
         if (!isGif) { el.muted = true; el.preload = 'auto'; el.addEventListener('loadeddata', () => { el.currentTime = 0.1; }, { once: true }); }
@@ -38,7 +40,9 @@
     } catch (e) {
       return null;
     } finally {
+      clearTimeout(timeout);
       el.removeAttribute('src');
+      if (!isGif) el.load(); // libera o decodificador
       URL.revokeObjectURL(url);
     }
   }
@@ -63,17 +67,17 @@
     }
     const show = (c) => { if (c) use.replaceChildren(c); };
     if (thumbs.has(key)) show(thumbs.get(key));
-      else {
-    pending.set(box, () => {
-      queue = queue.then(async () => {
-        if (panel.hidden || !box.isConnected) return;
-        const c = await makeThumb(await getFile(), /gif$/i.test(name));
-        thumbs.set(key, c);
-        show(c);
-      }).catch(() => {});
-    });
-    seen.observe(box);
-  }
+    else {
+      pending.set(box, () => {
+        queue = queue.then(async () => {
+          if (panel.hidden || !box.isConnected) return;
+          const c = await makeThumb(await getFile(), /gif$/i.test(name));
+          thumbs.set(key, c);
+          show(c);
+        }).catch(() => {});
+      });
+      seen.observe(box);
+    }
     return box;
   }
 
