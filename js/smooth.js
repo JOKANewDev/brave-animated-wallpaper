@@ -5,6 +5,7 @@
   let fps = 'native', video = null, canvas = null, raf = 0;
 
   function stop() {
+    run++;
     cancelAnimationFrame(raf);
     if (video) video.onplay = video.onpause = null;
     if (canvas) canvas.remove();
@@ -16,6 +17,7 @@
     const v = stage.querySelector('video');
     if (fps === 'native' || !v || !v.videoWidth || !v.requestVideoFrameCallback) return;
     video = v;
+    const id = run;
     const scale = Math.min(1, Math.max(innerWidth * devicePixelRatio / v.videoWidth, innerHeight * devicePixelRatio / v.videoHeight));
     const make = () => Object.assign(document.createElement('canvas'), { width: Math.round(v.videoWidth * scale), height: Math.round(v.videoHeight * scale) });
     canvas = make();
@@ -35,7 +37,7 @@
       v.requestVideoFrameCallback(onFrame);
     };
     const draw = (now) => {
-      if (video !== v) return;
+      if (id !== run) return;
       if (!v.isConnected) return stop();
       raf = requestAnimationFrame(draw);
       const step = 1000 / Number(fps);

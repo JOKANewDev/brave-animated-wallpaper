@@ -10,7 +10,16 @@
   const panel = $('panel');
   let queue = Promise.resolve(); // uma miniatura por vez
   let dir = null, files = [], shownKey = null, scanning = false;
-
+  const pending = new WeakMap();
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      seen.unobserve(e.target);
+      const load = pending.get(e.target);
+      if (load) load();
+    }
+  });
+  const forget = (list) => list.querySelectorAll('.card').forEach((c) => seen.unobserve(c));
   const say = (text) => { folderInfo.textContent = text; };
 
   async function makeThumb(blob, isGif) {
@@ -54,12 +63,17 @@
     }
     const show = (c) => { if (c) use.replaceChildren(c); };
     if (thumbs.has(key)) show(thumbs.get(key));
-    else queue = queue.then(async () => {
-      if (panel.hidden || !box.isConnected) return;
-      const c = await makeThumb(await getFile(), /gif$/i.test(name));
-      thumbs.set(key, c);
-      show(c);
-    }).catch(() => {});
+      else {
+    pending.set(box, () => {
+      queue = queue.then(async () => {
+        if (panel.hidden || !box.isConnected) return;
+        const c = await makeThumb(await getFile(), /gif$/i.test(name));
+        thumbs.set(key, c);
+        show(c);
+      }).catch(() => {});
+    });
+    seen.observe(box);
+  }
     return box;
   }
 
@@ -76,13 +90,14 @@
 
   function renderFolder() {
     if (panel.hidden) return;
+    forget(folderList);
     folderList.replaceChildren(...files.map((h) => card(h.name, dir.name + '/' + h.name, () => h.getFile())));
   }
 
   async function renderLibrary() {
     if (panel.hidden) return; // com o painel fechado, nada é montado
     const items = await Store.libraryList();
-    gallery.replaceChildren(...items.map((it) => card(it.name, it.id, async () => new File([it.blob], it.name), async () => {
+    forget(gallery); gallery.replaceChildren(...items.map((it) => card(it.name, it.id, async () => new File([it.blob], it.name), async () => {
       await Store.libraryRemove(it.id);
       renderLibrary();
     })));
@@ -155,6 +170,7 @@
     shownKey = null;
     await Store.setFolder(null);
     await chrome.storage.local.remove('folderSeen');
+    forget(folderList);
     folderList.replaceChildren();
     say('');
     pickBtn.textContent = 'Escolher pasta';
